@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="preload" as="image" href="images/noren-hero.jpg" fetchpriority="high">
+	<link rel="stylesheet" href="assets/styles.css" data-precedence="default">
+	<title>Siki — Japanese Everyday Design</title>
+	<meta name="author" content="Lovable">
+	<meta name="twitter:site" content="@Lovable">
+	<meta name="description"
+		content="Furoshiki, tenugui and handkerchiefs from Japan, chosen for modern New Zealand homes, thoughtful gifts and less waste.">
+	<meta property="og:title" content="Japanese Everyday Design">
+	<meta property="og:description"
+		content="Beautiful, practical objects from Japan, for everyday life in New Zealand.">
+	<meta property="og:type" content="website">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="preconnect" href="https://fonts.googleapis.com/">
+	<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="anonymous">
+	<link rel="icon" href="assets/favicon.png" type="image/png">
+	<script defer="defer" src="assets/events.js" data-artifact-kind="static_preview"
+		data-artifact-id="e85144f95f4ece8f291d23fbc94c1d4bba3c17f1"
+		data-commit-sha="e85144f95f4ece8f291d23fbc94c1d4bba3c17f1"
+		data-context-token="v1.eyJwcm9qZWN0X2lkIjoibG92cF81OG5wZDZrcjYxOWVzdno2OXdxM2swNjNzZCIsImFydGlmYWN0X2tpbmQiOiJzdGF0aWNfcHJldmlldyIsImFydGlmYWN0X2lkIjoiZTg1MTQ0Zjk1ZjRlY2U4ZjI5MWQyM2ZiYzk0YzFkNGJiYTNjMTdmMSIsImNvbW1pdF9zaGEiOiJlODUxNDRmOTVmNGVjZThmMjkxZDIzZmJjOTRjMWQ0YmJhM2MxN2YxIiwiZXhwIjoxNzk2NjA0MTkwfQ.ORDpCLjdlY86uBOfHbc5Xct8WpbgCSg-swde54bUcJw"
+		data-track-url="/__l5e/trackevents?__lovable_sha=e85144f95f4ece8f291d23fbc94c1d4bba3c17f1"
+		data-consent="1"></script>
+	<meta name="twitter:title" content="Japanese Everyday Design">
+	<meta name="twitter:description"
+		content="Beautiful, practical objects from Japan, for everyday life in New Zealand.">
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500&family=Yuji+Syuku&family=Jost:wght@300;400;500&display=swap');
+
+		:root {
+			--font-heading: 'Cormorant Garamond', serif;
+			--font-japanese: 'Shippori Mincho', serif;
+			--font-calligraphy: 'Yuji Syuku', serif;
+			--font-body: 'Jost', sans-serif;
+
+			/* Site palette */
+			--ink: #201f1b;
+			--kinari: #f3efe3;
+			--asa: #e8e0d0;
+			--ai: #203647;
+			--shu: #a8392d;
+
+			/* Re-map the template's theme tokens */
+			--background: #f3efe3;
+			--foreground: #201f1b;
+			--card: #faf6ea;
+			--card-foreground: #201f1b;
+			--secondary: #e8e0d0;
+			--secondary-foreground: #201f1b;
+			--muted: #ece6d6;
+			--muted-foreground: #6b6357;
+			--accent: #a8392d;
+			--accent-foreground: #f3efe3;
+			--border: #d9d1bd;
+		}
+
+		body {
+			font-family: var(--font-body);
+			font-weight: 400;
+		}
+
+		h1,
+		h2,
+		h3 {
+			font-family: var(--font-heading);
+			font-weight: 400;
+		}
+
+		h2.font-bold,
+		h3.font-bold {
+			font-weight: 500;
+		}
+
+		.japanese {
+			font-family: var(--font-japanese);
+			letter-spacing: .15em;
+		}
+
+		.vertical-japanese {
+			font-family: var(--font-calligraphy);
+			writing-mode: vertical-rl;
+			text-orientation: upright;
+			letter-spacing: .3em;
+		}
+
+		nav,
+		button,
+		.label {
+			font-family: var(--font-body);
+			font-size: .75rem;
+			letter-spacing: .18em;
+			text-transform: uppercase;
+		}
+
+		.footer-logo {
+			display: inline-flex;
+			align-items: center;
+		}
+
+		.footer-logo img {
+			display: block;
+			height: 64px;
+			width: auto;
+		}
+
+		.footer-inner {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: clamp(3.5rem, 6vw, 5rem) 1.5rem clamp(2rem, 4vw, 3rem);
+		}
+
+		.footer-grid {
+			display: grid;
+			grid-template-columns: 1.6fr 1fr 1fr;
+			gap: clamp(2.5rem, 6vw, 5rem);
+		}
+
+		.footer-tagline {
+			margin: 1.25rem 0 0;
+			font-family: var(--font-heading);
+			font-weight: 400;
+			font-style: italic;
+			font-size: 1.2rem;
+			line-height: 1.45;
+			color: rgba(243, 239, 227, .72);
+		}
+
+		.footer-col-title {
+			margin: 0 0 1.1rem;
+			font-family: var(--font-body);
+			font-size: .68rem;
+			font-weight: 400;
+			letter-spacing: .3em;
+			text-transform: uppercase;
+			color: rgba(243, 239, 227, .48);
+		}
+
+		.footer-col ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			display: flex;
+			flex-direction: column;
+			gap: .7rem;
+		}
+
+		.footer-col a {
+			font-family: var(--font-body);
+			font-weight: 300;
+			font-size: .92rem;
+			letter-spacing: .05em;
+			color: rgba(243, 239, 227, .72);
+		}
+
+		.footer-bottom {
+			margin-top: clamp(2.5rem, 5vw, 4rem);
+			padding-top: 1.5rem;
+			border-top: 1px solid rgba(243, 239, 227, .14);
+			text-align: center;
+		}
+
+		.footer-bottom p {
+			margin: 0;
+			font-family: var(--font-body);
+			font-weight: 300;
+			font-size: .78rem;
+			letter-spacing: .14em;
+			color: rgba(243, 239, 227, .55);
+		}
+
+		@media (max-width: 767px) {
+			.footer-grid {
+				grid-template-columns: 1fr;
+				gap: 2.5rem;
+			}
+		}
+
+		.index-num {
+			font-family: var(--font-heading);
+			font-weight: 400;
+		}
+
+		/* ---------- Section colour rhythm ---------- */
+		/* Collection  — 生成り */
+		#collection {
+			background-color: rgba(243, 239, 227, .72);
+		}
+
+		/* Everyday Living — 麻色 */
+		#living {
+			background-color: rgba(232, 224, 208, .94);
+		}
+
+		/* Philosophy — 藍 */
+		#about {
+			position: relative;
+			overflow: hidden;
+			background-color: var(--ai);
+			color: var(--kinari);
+		}
+
+		#about h2 {
+			max-width: 22ch;
+			margin-inline: auto;
+		}
+
+		#about p {
+			color: rgba(243, 239, 227, .72);
+		}
+
+		.philosophy-label {
+			margin: 0 0 1.4rem;
+			font-family: var(--font-body);
+			font-size: .7rem;
+			font-weight: 400;
+			letter-spacing: .34em;
+			text-transform: uppercase;
+			color: rgba(243, 239, 227, .58);
+		}
+
+		.philosophy-mark {
+			position: absolute;
+			right: clamp(2rem, 7vw, 7rem);
+			top: 50%;
+			transform: translateY(-50%);
+			font-size: clamp(4rem, 7vw, 6.25rem);
+			line-height: 1;
+			letter-spacing: .32em;
+			color: rgba(243, 239, 227, .11);
+			white-space: nowrap;
+			pointer-events: none;
+		}
+
+		/* Footer — 墨・余韻 */
+		footer {
+			background-color: var(--ink);
+			border-color: rgba(243, 239, 227, .14);
+			color: rgba(243, 239, 227, .62);
+		}
+
+		footer a {
+			color: inherit;
+			text-decoration: none;
+			transition: color .25s;
+		}
+
+		footer a:hover {
+			color: var(--kinari);
+		}
+
+		/* ---------- Layout system ---------- */
+		.mx-auto.max-w-6xl {
+			max-width: 1200px;
+		}
+
+		#collection,
+		#living,
+		#about {
+			padding-block: clamp(6.25rem, 9vw, 8.75rem);
+		}
+
+		#collection h2,
+		#about h2 {
+			font-size: clamp(3rem, 4.4vw, 4rem);
+			line-height: 1.1;
+			letter-spacing: -.015em;
+		}
+
+		/* Body copy at 16px */
+		#collection .text-sm {
+			font-size: 1rem;
+		}
+
+		/* No rounded corners, no shadows */
+		.rounded-sm,
+		#collection img,
+		#living img,
+		#about img {
+			border-radius: 0;
+		}
+
+		/* ---------- Collection asymmetric gallery ---------- */
+		.collection-grid {
+			display: flex;
+			align-items: flex-start;
+			gap: clamp(3rem, 7vw, 6rem);
+		}
+
+		.collection-col {
+			display: flex;
+			flex-direction: column;
+			gap: clamp(3.75rem, 7vw, 6.25rem);
+			min-width: 0;
+		}
+
+		.collection-col--wide {
+			width: 55%;
+		}
+
+		.collection-col--narrow {
+			width: 45%;
+			padding-top: clamp(3.75rem, 7vw, 6.25rem);
+		}
+
+		.product-card {
+			display: block;
+			color: inherit;
+			text-decoration: none;
+		}
+
+		.product-media {
+			margin: 0;
+			overflow: hidden;
+		}
+
+		.product-media img {
+			display: block;
+			width: 100%;
+			height: auto;
+			object-fit: cover;
+			aspect-ratio: 4 / 5;
+			transition: transform .6s cubic-bezier(.2, .6, .2, 1);
+		}
+
+		.collection-col--narrow .product-media img {
+			aspect-ratio: 3 / 4;
+		}
+
+		.product-card:hover .product-media img,
+		.product-card:focus-visible .product-media img {
+			transform: scale(1.03);
+		}
+
+		.product-meta {
+			margin-top: 1.1rem;
+		}
+
+		.product-row {
+			display: flex;
+			align-items: baseline;
+			gap: .9rem;
+			font-family: var(--font-body);
+			font-size: .68rem;
+			letter-spacing: .28em;
+			text-transform: uppercase;
+		}
+
+		.product-num {
+			font-family: var(--font-heading);
+			font-size: 1rem;
+			letter-spacing: .08em;
+			color: rgba(32, 31, 27, .42);
+		}
+
+		.product-type {
+			color: var(--shu);
+		}
+
+		.product-name {
+			margin: .45rem 0 0;
+			font-family: var(--font-heading);
+			font-weight: 500;
+			font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+			line-height: 1.2;
+			color: var(--ink);
+		}
+
+		@media (max-width: 767px) {
+			.collection-grid {
+				flex-direction: column;
+				gap: 4rem;
+			}
+
+			.collection-col--wide,
+			.collection-col--narrow {
+				width: 100%;
+				padding-top: 0;
+			}
+		}
+
+
+		@media (max-width: 767px) {
+			.philosophy-mark {
+				display: none;
+			}
+		}
+
+		/* ---------- Everyday Living editorial layout ---------- */
+		.living-eyebrow {
+			margin: 0 0 clamp(1.5rem, 3vw, 2.4rem);
+			font-family: var(--font-body);
+			font-size: .72rem;
+			font-weight: 400;
+			letter-spacing: .26em;
+			text-transform: uppercase;
+			color: var(--shu);
+		}
+
+		.living-title-row {
+			display: flex;
+			align-items: flex-start;
+			justify-content: flex-start;
+			gap: clamp(1rem, 2.5vw, 2rem);
+		}
+
+		#living .living-title {
+			margin: 0;
+			font-family: var(--font-heading);
+			font-weight: 400;
+			font-size: clamp(3.2rem, 6.4vw, 6rem);
+			line-height: 1.02;
+			letter-spacing: -.02em;
+			color: var(--ink);
+		}
+
+		.living-title em {
+			font-style: italic;
+			font-weight: 400;
+		}
+
+		.living-vertical {
+			margin: 0;
+			padding-top: .4rem;
+			font-size: clamp(1.1rem, 1.95vw, 1.7rem);
+			color: rgba(32, 31, 27, .8);
+			white-space: nowrap;
+		}
+
+		.living-lede {
+			margin: clamp(1.6rem, 3vw, 2.6rem) 0 0;
+			max-width: 44rem;
+			font-family: var(--font-body);
+			font-weight: 300;
+			font-size: clamp(1rem, 1.2vw, 1.125rem);
+			line-height: 1.7;
+			color: rgba(32, 31, 27, .72);
+		}
+
+		.living-grid,
+		.living-rituals {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: clamp(.9rem, 1.8vw, 1.35rem);
+		}
+
+		.living-grid {
+			margin-top: clamp(2.4rem, 4.5vw, 4rem);
+			gap: clamp(1.3rem, 2.4vw, 1.9rem);
+		}
+
+		.living-figure {
+			margin: 0;
+		}
+
+		.living-figure img {
+			display: block;
+			width: 100%;
+			aspect-ratio: 3 / 4;
+			object-fit: cover;
+			border-radius: 0;
+		}
+
+		.living-rituals {
+			margin-top: clamp(2rem, 3.5vw, 3rem);
+			row-gap: 2.5rem;
+		}
+
+		.ritual-glyph {
+			display: block;
+			margin: 0 0 .95rem;
+			font-family: var(--font-japanese);
+			font-weight: 400;
+			font-size: clamp(1.8rem, 3vw, 2.6rem);
+			line-height: 1;
+			letter-spacing: .05em;
+			color: var(--shu);
+			text-align: left;
+		}
+
+		.ritual-title {
+			margin: 0;
+			font-family: var(--font-heading);
+			font-weight: 500;
+			font-size: clamp(1.5rem, 2.2vw, 2rem);
+			line-height: 1.15;
+			color: var(--ink);
+		}
+
+		.ritual-text {
+			margin: .55rem 0 0;
+			font-family: var(--font-body);
+			font-weight: 300;
+			font-size: 1rem;
+			line-height: 1.6;
+			color: rgba(32, 31, 27, .7);
+		}
+
+		@media (max-width: 767px) {
+			#living .living-vertical {
+				display: none;
+			}
+
+			#living .living-title {
+				font-size: clamp(2.8rem, 11vw, 3.6rem);
+			}
+
+			#living .living-grid,
+			#living .living-rituals {
+				grid-template-columns: 1fr;
+			}
+
+			#living .living-grid {
+				gap: 1.2rem;
+			}
+
+			#living .living-rituals {
+				margin-top: 2.4rem;
+				row-gap: 1.6rem;
+			}
+
+			#living .ritual {
+				display: grid;
+				grid-template-columns: 3.6rem minmax(0, 1fr);
+				column-gap: 1.1rem;
+				align-items: start;
+			}
+
+			#living .ritual-glyph {
+				grid-row: span 2;
+				margin: 0;
+				font-size: 2rem;
+				text-align: left;
+				line-height: .95;
+			}
+
+			#living .ritual-text {
+				margin-top: .3rem;
+			}
+		}
+
+		/* ---------- Slow fade / image reveal ---------- */
+		.reveal {
+			opacity: 0;
+			transform: translateY(26px);
+			transition: opacity 1.15s cubic-bezier(.22, .61, .36, 1),
+				transform 1.15s cubic-bezier(.22, .61, .36, 1);
+			will-change: opacity, transform;
+		}
+
+		.reveal.is-in {
+			opacity: 1;
+			transform: none;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.reveal {
+				opacity: 1;
+				transform: none;
+				transition: none;
+			}
+		}
+
+		/* Paper-texture page background */
+		body {
+			background-color: #f3efe3;
+			background-image: url("images/background.jpeg");
+			background-position: center;
+			background-size: cover;
+			background-repeat: no-repeat;
+			background-attachment: fixed;
+		}
+
+		/* Let the paper texture show through the page wrapper */
+		.min-h-screen.bg-background {
+			background-color: transparent;
+		}
+
+		/* Tint the secondary section so the texture still shows */
+		body .bg-secondary {
+			background-color: rgba(232, 224, 208, .94);
+		}
+
+		/* Keep small labels legible over photos */
+		span.bg-background {
+			background-color: var(--background);
+		}
+
+		/* ---------- Hero ---------- */
+		.hero {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+			min-height: 100svh;
+			overflow: hidden;
+			color: #f6efdd;
+			background-color: #201f1b;
+			background-image:
+				linear-gradient(rgba(40, 26, 14, .1), rgba(40, 26, 14, .1)),
+				radial-gradient(ellipse at 82% 44%, rgba(255, 219, 166, .09), rgba(255, 219, 166, 0) 58%),
+				linear-gradient(180deg, rgba(10, 8, 6, .4) 0%, rgba(10, 8, 6, 0) 22%, rgba(10, 8, 6, 0) 68%, rgba(10, 8, 6, .6) 100%),
+				linear-gradient(90deg, rgba(10, 8, 6, .94) 0%, rgba(10, 8, 6, .8) 24%, rgba(10, 8, 6, .48) 48%, rgba(10, 8, 6, .19) 74%, rgba(10, 8, 6, .11) 100%),
+				url("images/noren-hero.jpg");
+			background-position: center;
+			background-size: cover;
+			background-repeat: no-repeat;
+		}
+
+		.hero-inner {
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			width: 100%;
+			max-width: 1500px;
+			margin: 0 auto;
+		}
+
+		.hero-header {
+			display: grid;
+			grid-template-columns: 1fr auto 1fr;
+			align-items: center;
+			gap: 1.5rem;
+			padding: 1.4rem clamp(1.5rem, 6vw, 6rem);
+			border-bottom: 1px solid rgba(246, 239, 221, .18);
+		}
+
+		.hero-wordmark {
+			display: inline-flex;
+			flex-direction: column;
+			font-family: var(--font-body);
+			font-weight: 400;
+			font-size: .72rem;
+			line-height: 1.75;
+			letter-spacing: .26em;
+			text-transform: uppercase;
+			color: #f0e7d3;
+			text-decoration: none;
+		}
+
+		.hero-logo {
+			justify-self: start;
+			display: block;
+			height: 68px;
+			width: auto;
+			text-decoration: none;
+		}
+
+		.hero-logo img {
+			display: block;
+			height: 100%;
+			width: auto;
+		}
+
+		.hero-nav {
+			display: flex;
+			justify-content: center;
+			gap: clamp(1.25rem, 3vw, 2.75rem);
+			font-family: var(--font-body);
+			font-weight: 400;
+			font-size: .7rem;
+			letter-spacing: .3em;
+			text-transform: uppercase;
+		}
+
+		.hero-nav a {
+			color: rgba(240, 231, 211, .85);
+			text-decoration: none;
+			transition: color .2s;
+		}
+
+		.hero-nav a:hover {
+			color: #f7f0e0;
+		}
+
+		.hero-seal {
+			justify-self: end;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 52px;
+			height: 52px;
+			border: 1px solid rgba(250, 244, 230, .7);
+			background: #a8392d;
+			box-shadow: inset 0 0 0 3px #a8392d, inset 0 0 0 4px rgba(250, 244, 230, .35);
+			color: #fbf5e7;
+			font-family: var(--font-japanese);
+			font-weight: 400;
+			font-size: 1.55rem;
+			line-height: 1;
+			text-decoration: none;
+		}
+
+		.hero-body {
+			display: grid;
+			flex: 1;
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: center;
+			gap: 2rem;
+			padding: clamp(2rem, 6vh, 4.5rem) clamp(1.5rem, 6vw, 6rem);
+		}
+
+		.hero-copy {
+			max-width: 42rem;
+		}
+
+		.hero-eyebrow {
+			margin: 0 0 1.6rem;
+			font-family: var(--font-japanese);
+			font-weight: 400;
+			font-size: clamp(.9rem, 1.2vw, 1.05rem);
+			letter-spacing: .15em;
+			color: rgba(246, 239, 221, .78);
+		}
+
+		.hero-title {
+			margin: 0;
+			font-family: var(--font-heading);
+			font-weight: 400;
+			font-size: clamp(2.9rem, min(6.2vw, 9.6vh), 5.8rem);
+			line-height: 1.05;
+			letter-spacing: -.025em;
+			color: #f7f0df;
+		}
+
+		.hero-title em {
+			font-style: italic;
+			font-weight: 400;
+		}
+
+		.hero-lede {
+			margin: 1.75rem 0 0;
+			max-width: 28rem;
+			font-family: var(--font-body);
+			font-weight: 300;
+			font-size: 1rem;
+			line-height: 1.85;
+			color: rgba(246, 239, 221, .75);
+		}
+
+		.hero-cta {
+			display: inline-flex;
+			align-items: center;
+			gap: .7rem;
+			margin-top: 2.6rem;
+			padding-bottom: .65rem;
+			border-bottom: 1px solid rgba(246, 239, 221, .5);
+			font-family: var(--font-body);
+			font-weight: 400;
+			font-size: .78rem;
+			letter-spacing: .16em;
+			text-transform: uppercase;
+			color: #f6efdd;
+			text-decoration: none;
+			transition: gap .2s, border-color .2s;
+		}
+
+		.hero-cta:hover {
+			gap: 1.1rem;
+			border-color: #f6efdd;
+		}
+
+		.hero-vertical {
+			align-self: start;
+			margin: 0;
+			padding-top: 0;
+			font-size: clamp(1.9rem, min(3.6vw, 5.2vh), 3.2rem);
+			letter-spacing: .3em;
+			color: rgba(247, 240, 224, .88);
+			white-space: nowrap;
+		}
+
+		.hero-caption {
+			display: flex;
+			align-items: center;
+			gap: 1.25rem;
+			padding: 1.15rem clamp(1.5rem, 6vw, 6rem) 1.4rem;
+			border-top: 1px solid rgba(246, 239, 221, .16);
+			background-color: #201f1b;
+			font-family: var(--font-body);
+			font-weight: 400;
+			font-size: .66rem;
+			letter-spacing: .3em;
+			text-transform: uppercase;
+			color: rgba(246, 239, 221, .66);
+		}
+
+		.hero-caption-line {
+			flex: 1;
+			height: 1px;
+			background: rgba(246, 239, 221, .22);
+		}
+
+		.hero-caption-dash {
+			width: 2.2rem;
+			height: 1px;
+			background: rgba(246, 239, 221, .55);
+		}
+
+		.hero::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+		}
+
+		.hero-inner {
+			position: relative;
+			z-index: 1;
+		}
+
+		@media (max-width: 767px) {
+			.hero::before {
+				background: rgba(12, 10, 8, .38);
+			}
+
+			.hero-header {
+				grid-template-columns: 1fr auto;
+			}
+
+			.hero-logo {
+				height: 52px;
+			}
+
+			.hero-nav {
+				display: none;
+			}
+
+			.hero-body {
+				grid-template-columns: minmax(0, 1fr);
+			}
+
+			.hero-vertical {
+				display: none;
+			}
+
+			.hero-caption {
+				justify-content: space-between;
+				font-size: .56rem;
+				letter-spacing: .22em;
+			}
+
+			.hero-caption-line {
+				display: none;
+			}
+		}
+	</style>
+</head>
+
+<body><!--$-->
+	<div class="min-h-screen bg-background text-foreground">
+		<main id="top">
+			<section class="hero" aria-label="Introduction">
+				<div class="hero-inner">
+					<header class="hero-header">
+						<a href="#top" class="hero-logo" aria-label="Siki — Japanese Everyday Design">
+							<img src="images/siki-logo-cream.png" alt="Siki — Japanese Everyday Design" width="580"
+								height="581">
+						</a>
+						<nav class="hero-nav" aria-label="Primary">
+							<a href="#collection">Collection</a>
+							<a href="#living">Everyday Living</a>
+							<a href="#about">Philosophy</a>
+						</nav>
+					</header>
+					<div class="hero-body">
+						<div class="hero-copy">
+							<p class="hero-eyebrow japanese">日本の美、日々の暮らしへ。</p>
+							<h1 class="hero-title">Beauty woven<br> into the<br> everyday.</h1>
+							<p class="hero-lede">A collection of distinctive objects from Japan, where tradition meets
+								the art of everyday living.</p>
+							<a class="hero-cta" href="#collection">Explore the collection <span aria-hidden="true">↓</span></a>
+						</div>
+						<p class="hero-vertical vertical-japanese" aria-hidden="true">美を紡ぎ、日々を彩る</p>
+					</div>
+				</div>
+			</section>
+			<section id="collection" class="border-t border-border py-20 md:py-28">
+				<div class="mx-auto max-w-6xl px-6">
+					<div class="flex items-baseline justify-between gap-6">
+						<h2 class="text-4xl font-bold md:text-5xl">The
+							Collection</h2>
+					</div>
+					<div class="collection-grid">
+						<div class="collection-col collection-col--wide">
+							<a class="product-card" href="products/great-wave.html">
+								<figure class="product-media">
+									<img src="images/furoshiki-wave.jpg"
+										alt="Furoshiki printed with Hokusai's Great Wave, laid out flat" loading="lazy">
+								</figure>
+								<div class="product-meta">
+									<div class="product-row">
+										<span class="product-num">01</span>
+										<span class="product-type">Furoshiki</span>
+									</div>
+									<h3 class="product-name">Great Wave</h3>
+								</div>
+							</a>
+							<a class="product-card" href="products/playful-cats.html">
+								<figure class="product-media">
+									<img src="images/tenugui-cats.jpg"
+										alt="Tenugui with a playful cat pattern draped over a wooden rail"
+										loading="lazy">
+								</figure>
+								<div class="product-meta">
+									<div class="product-row">
+										<span class="product-num">03</span>
+										<span class="product-type">Tenugui</span>
+									</div>
+									<h3 class="product-name">Playful Cats</h3>
+								</div>
+							</a>
+							<a class="product-card" href="products/modern-shapes.html">
+								<figure class="product-media">
+									<img src="images/tenugui-wall-shapes.jpg"
+										alt="Tenugui with a minimal geometric pattern on a shelf in a modern interior"
+										loading="lazy">
+								</figure>
+								<div class="product-meta">
+									<div class="product-row">
+										<span class="product-num">05</span>
+										<span class="product-type">Tenugui</span>
+									</div>
+									<h3 class="product-name">Modern Shapes</h3>
+								</div>
+							</a>
+						</div>
+						<div class="collection-col collection-col--narrow">
+							<a class="product-card" href="products/midnight-cats.html">
+								<figure class="product-media">
+									<img src="images/furoshiki-cats-wrap.jpg"
+										alt="Hands tying a dark furoshiki with a cat pattern around a box"
+										loading="lazy">
+								</figure>
+								<div class="product-meta">
+									<div class="product-row">
+										<span class="product-num">02</span>
+										<span class="product-type">Furoshiki</span>
+									</div>
+									<h3 class="product-name">Midnight Cats</h3>
+								</div>
+							</a>
+							<a class="product-card" href="products/fuji-waves.html">
+								<figure class="product-media">
+									<img src="images/tenugui-fuji.jpg"
+										alt="Tenugui with a Mount Fuji and wave print hung as wall art" loading="lazy">
+								</figure>
+								<div class="product-meta">
+									<div class="product-row">
+										<span class="product-num">04</span>
+										<span class="product-type">Tenugui</span>
+									</div>
+									<h3 class="product-name">Fuji & Waves</h3>
+								</div>
+							</a>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section id="living" class="bg-secondary py-20 md:py-28">
+				<div class="mx-auto max-w-6xl px-6">
+					<div class="living-head">
+						<p class="living-eyebrow">The art of everyday living</p>
+						<div class="living-title-row">
+							<h2 class="living-title">Small rituals.<br><em>Lasting beauty.</em></h2>
+						</div>
+						<p class="living-lede">Simple Japanese traditions, woven into modern everyday life.</p>
+					</div>
+					<div class="living-grid">
+						<figure class="living-figure">
+							<img src="images/living-tenugui-navy.jpg"
+								alt="A navy tenugui with a white geometric pattern hanging on a wooden wall"
+								loading="lazy">
+						</figure>
+						<figure class="living-figure">
+							<img src="images/living-furoshiki-gift.jpg"
+								alt="A furoshiki cloth wrapped and tied around a gift" loading="lazy">
+						</figure>
+						<figure class="living-figure">
+							<img src="images/living-carry.jpg"
+								alt="Hands holding a furoshiki-wrapped bundle with eucalyptus" loading="lazy">
+						</figure>
+					</div>
+					<div class="living-rituals">
+						<div class="ritual">
+							<span class="ritual-glyph japanese" aria-hidden="true">飾る</span>
+							<h3 class="ritual-title">Display</h3>
+							<p class="ritual-text">Bring a little art into your space.</p>
+						</div>
+						<div class="ritual">
+							<span class="ritual-glyph japanese" aria-hidden="true">包む</span>
+							<h3 class="ritual-title">Wrap</h3>
+							<p class="ritual-text">Make the wrapping part of the gift.</p>
+						</div>
+						<div class="ritual">
+							<span class="ritual-glyph japanese" aria-hidden="true">持ち歩く</span>
+							<h3 class="ritual-title">Carry</h3>
+							<p class="ritual-text">Take a little beauty wherever you go.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section id="about" class="py-24 md:py-32">
+				<span class="philosophy-mark vertical-japanese" aria-hidden="true">四季</span>
+				<div class="relative mx-auto max-w-2xl px-6 text-center">
+					<p class="philosophy-label">Our Philosophy</p>
+					<h2 class="text-4xl font-bold">Seasons change.<br>Beauty remains.</h2>
+					<p class="mt-6 text-lg">Rooted in Japanese aesthetics. Chosen for the way we live, season after season.</p>
+				</div>
+			</section>
+		</main>
+		<footer class="border-t border-border">
+			<div class="footer-inner">
+				<div class="footer-grid">
+					<div class="footer-brandblock">
+						<a href="#top" class="footer-logo" aria-label="Siki — Japanese Everyday Design">
+							<img src="images/siki-logo-cream.png" alt="Siki" width="580" height="581">
+						</a>
+						<p class="footer-tagline">Japanese craftsmanship for everyday life.</p>
+					</div>
+					<nav class="footer-col" aria-label="Explore">
+						<h3 class="footer-col-title">Explore</h3>
+						<ul>
+							<li><a href="#collection">The Collection</a></li>
+							<li><a href="#living">Everyday Living</a></li>
+							<li><a href="#about">Our Philosophy</a></li>
+							<li><a href="mailto:hello@siki.nz">Contact</a></li>
+						</ul>
+					</nav>
+					<nav class="footer-col" aria-label="Information">
+						<h3 class="footer-col-title">Information</h3>
+						<ul>
+							<li><a href="shipping-returns.html">Shipping &amp; Returns</a></li>
+							<li><a href="faq.html">FAQs</a></li>
+							<li><a href="privacy-terms.html">Privacy &amp; Terms</a></li>
+						</ul>
+					</nav>
+				</div>
+				<div class="footer-bottom">
+					<p>© 2026 Siki</p>
+				</div>
+			</div>
+		</footer>
+	</div><!--/$-->
+	<script src="assets/lovable.js" type="module"></script>
+	<script>
+		(function () {
+			if (!('IntersectionObserver' in window)) return;
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+			var els = document.querySelectorAll('#collection .product-card, #living img, #about > div');
+			if (!els.length) return;
+			els.forEach(function (el, i) {
+				el.classList.add('reveal');
+				el.style.transitionDelay = (i % 3) * 70 + 'ms';
+			});
+			var io = new IntersectionObserver(function (entries) {
+				entries.forEach(function (entry) {
+					if (!entry.isIntersecting) return;
+					entry.target.classList.add('is-in');
+					io.unobserve(entry.target);
+				});
+			}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+			els.forEach(function (el) { io.observe(el); });
+		})();
+	</script>
+</body>
+
+</html>
