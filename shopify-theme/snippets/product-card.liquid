@@ -1,0 +1,39 @@
+{%- liquid
+  assign image_alt = product.featured_image.alt | default: product.title
+-%}
+<a class="product-card product-card--grid" href="{{ product.url }}" data-reveal>
+  <figure class="product-media">
+    {%- if product.featured_image != blank -%}
+      {{
+        product.featured_image
+        | image_url: width: 900
+        | image_tag:
+          widths: '300, 450, 600, 900',
+          sizes: '(min-width: 768px) 30vw, 45vw',
+          loading: 'lazy',
+          alt: image_alt
+      }}
+    {%- else -%}
+      <div class="product-empty-media">{{ 'products.product.view_product' | t }}</div>
+    {%- endif -%}
+  </figure>
+  <div class="product-meta">
+    {%- if product.type != blank -%}
+      <div class="product-row">
+        <span class="product-type">{{ product.type | escape }}</span>
+      </div>
+    {%- endif -%}
+    <h3 class="product-name">{{ product.title | escape }}</h3>
+    {%- if show_price -%}
+      <div class="product-price">
+        {%- if product.price_varies -%}
+          <span class="price-from">{{ 'products.product.from' | t }}</span>
+        {%- endif -%}
+        <span>{{ product.price | money }}</span>
+        {%- if product.compare_at_price > product.price -%}
+          <s>{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</a>

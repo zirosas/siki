@@ -1,0 +1,101 @@
+<section class="store-page">
+  <div class="container">
+    <header class="store-page-header">
+      <h1 class="store-page-title">{{ 'cart.general.title' | t }}</h1>
+    </header>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="empty-state">
+        <h2>{{ 'cart.general.empty' | t }}</h2>
+        <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
+      </div>
+    {%- else -%}
+      {%- form 'cart', cart, class: 'cart-form' -%}
+        {%- if form.errors -%}
+          <p class="form-error">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+
+        <div class="cart-layout">
+          <div class="cart-lines">
+            {%- for item in cart.items -%}
+              <div class="cart-line">
+                {%- if item.image != blank -%}
+                  {{
+                    item.image
+                    | image_url: width: 280
+                    | image_tag:
+                      widths: '140, 210, 280',
+                      sizes: '112px',
+                      loading: 'lazy',
+                      alt: item.image.alt | default: item.title
+                  }}
+                {%- else -%}
+                  <div class="product-empty-media">{{ item.title | escape }}</div>
+                {%- endif -%}
+
+                <div class="cart-line-info">
+                  <h2 class="cart-line-title">
+                    <a href="{{ item.url }}">{{ item.product.title | default: item.title | escape }}</a>
+                  </h2>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p class="cart-line-variant">{{ item.variant.title | escape }}</p>
+                  {%- endunless -%}
+                  <p class="cart-line-price">
+                    {%- if item.original_line_price > item.final_line_price -%}
+                      <s>{{ item.original_line_price | money }}</s>
+                    {%- endif -%}
+                    {{ item.final_line_price | money }}
+                  </p>
+
+                  <div class="cart-line-controls">
+                    <label class="field cart-quantity" for="Quantity-{{ item.index | plus: 1 }}">
+                      <span>{{ 'cart.general.quantity' | t }}</span>
+                      <input
+                        class="input"
+                        type="number"
+                        id="Quantity-{{ item.index | plus: 1 }}"
+                        name="updates[]"
+                        value="{{ item.quantity }}"
+                        min="0"
+                        inputmode="numeric">
+                    </label>
+                    <a class="cart-remove" href="{{ item.url_to_remove }}">{{ 'cart.general.remove' | t }}</a>
+                  </div>
+                </div>
+
+                <p class="cart-line-total">{{ item.final_line_price | money }}</p>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          <aside class="cart-summary" aria-label="{{ 'cart.general.subtotal' | t }}">
+            <h2 class="cart-summary-title">{{ 'cart.general.subtotal' | t }}</h2>
+            <div class="cart-subtotal">
+              <span>{{ 'cart.general.subtotal' | t }}</span>
+              <span>{{ cart.total_price | money }}</span>
+            </div>
+
+            <div class="cart-note field">
+              <label for="CartNote">{{ 'cart.general.note' | t }}</label>
+              <textarea class="textarea" id="CartNote" name="note">{{ cart.note }}</textarea>
+            </div>
+
+            <div class="cart-actions">
+              <button class="button button--secondary" type="submit" name="update">{{ 'cart.general.update' | t }}</button>
+              <button class="button" type="submit" name="checkout">{{ 'cart.general.checkout' | t }}</button>
+              <a class="button button--secondary" href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
+            </div>
+          </aside>
+        </div>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "class": "section-main-cart",
+  "settings": []
+}
+{% endschema %}

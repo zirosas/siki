@@ -1,0 +1,20 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_width": 68,
+        "menu": "main-menu",
+        "collection_url": "#collection",
+        "living_url": "#living",
+        "philosophy_url": "#about",
+        "enable_cart": true,
+        "enable_search": true,
+        "transparent_on_home": true
+      }
+    }
+  },
+  "order": ["header"]
+}

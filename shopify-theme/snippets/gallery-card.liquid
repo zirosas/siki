@@ -1,0 +1,89 @@
+{%- liquid
+  assign card_product = block.settings.product
+  assign card_image = block.settings.image
+  assign fallback = block.settings.fallback_asset
+  assign card_title = block.settings.title_override
+  assign card_type = block.settings.type_label
+  assign card_alt = block.settings.image_alt
+  assign card_link = block.settings.link_override
+
+  if card_product != blank
+    assign card_title = card_product.title
+    if card_product.type != blank
+      assign card_type = card_product.type
+    endif
+    assign card_link = card_product.url
+  endif
+-%}
+
+{%- if card_link != blank -%}
+  <a class="product-card" href="{{ card_link }}" data-reveal>
+{%- else -%}
+  <div class="product-card" data-reveal>
+{%- endif -%}
+
+  <figure class="product-media">
+    {%- if card_product != blank and card_product.featured_image != blank -%}
+      {%- assign product_alt = card_product.featured_image.alt | default: card_title -%}
+      {{
+        card_product.featured_image
+        | image_url: width: 1200
+        | image_tag:
+          widths: '480, 720, 960, 1200',
+          sizes: '(min-width: 768px) 45vw, 100vw',
+          loading: 'lazy',
+          alt: product_alt
+      }}
+    {%- elsif card_image != blank -%}
+      {%- assign picker_alt = card_image.alt | default: card_alt | default: card_title -%}
+      {{
+        card_image
+        | image_url: width: 1200
+        | image_tag:
+          widths: '480, 720, 960, 1200',
+          sizes: '(min-width: 768px) 45vw, 100vw',
+          loading: 'lazy',
+          alt: picker_alt
+      }}
+    {%- elsif fallback != blank -%}
+      <img
+        src="{{ fallback | asset_url }}"
+        alt="{{ card_alt | default: card_title | escape }}"
+        width="1200"
+        height="1500"
+        loading="lazy">
+    {%- else -%}
+      <div class="product-empty-media">{{ 'products.product.view_product' | t }}</div>
+    {%- endif -%}
+  </figure>
+
+  <div class="product-meta">
+    <div class="product-row">
+      {%- if block.settings.index != blank -%}
+        <span class="product-num">{{ block.settings.index | escape }}</span>
+      {%- endif -%}
+      {%- if card_type != blank -%}
+        <span class="product-type">{{ card_type | escape }}</span>
+      {%- endif -%}
+    </div>
+    {%- if card_title != blank -%}
+      <h3 class="product-name">{{ card_title | escape }}</h3>
+    {%- endif -%}
+    {%- if block.settings.show_price and card_product != blank -%}
+      <div class="product-price">
+        {%- if card_product.price_varies -%}
+          <span class="price-from">{{ 'products.product.from' | t }}</span>
+        {%- endif -%}
+        <span>{{ card_product.price | money }}</span>
+        {%- if card_product.compare_at_price > card_product.price -%}
+          <s>{{ card_product.compare_at_price | money }}</s>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+{%- if card_link != blank -%}
+  </a>
+{%- else -%}
+  </div>
+{%- endif -%}

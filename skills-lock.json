@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "skills": {
+    "shopify": {
+      "source": "Shopify/shopify-ai-toolkit",
+      "sourceType": "github",
+      "computedHash": "8a3c3305d9014b5d099ab8641fa83d712a55ba40ce76030288c6fb2fccfe366f"
+    },
+    "ucp": {
+      "source": "Shopify/shopify-ai-toolkit",
+      "sourceType": "github",
+      "computedHash": "7f051b2486ed549379ba695c56dde4715a498d128f546588838792302ee16dd9"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{%- if menu.links.size > 0 -%}
+  {%- for link in menu.links -%}
+    <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+  {%- endfor -%}
+{%- else -%}
+  <a href="{{ section.settings.collection_url }}">{{ 'general.nav_collection' | t }}</a>
+  <a href="{{ section.settings.living_url }}">{{ 'general.nav_living' | t }}</a>
+  <a href="{{ section.settings.philosophy_url }}">{{ 'general.nav_philosophy' | t }}</a>
+{%- endif -%}

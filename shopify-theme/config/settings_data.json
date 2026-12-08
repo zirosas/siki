@@ -1,0 +1,18 @@
+{
+  "current": {
+    "color_ink": "#201f1b",
+    "color_kinari": "#f3efe3",
+    "color_asa": "#e8e0d0",
+    "color_ai": "#203647",
+    "color_shu": "#a8392d",
+    "color_border": "#d9d1bd",
+    "heading_font": "cormorant",
+    "body_font": "jost",
+    "japanese_font": "shippori",
+    "calligraphy_font": "yuji",
+    "base_font_size": 16,
+    "page_width": 1200,
+    "section_spacing": 140,
+    "enable_fixed_background": true
+  }
+}

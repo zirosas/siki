@@ -1,0 +1,67 @@
+<section class="store-page">
+  <div class="container">
+    <header class="store-page-header">
+      <h1 class="store-page-title">{{ section.settings.heading | escape }}</h1>
+      {%- if section.settings.lede != blank -%}
+        <p class="store-page-lede">{{ section.settings.lede | escape }}</p>
+      {%- endif -%}
+    </header>
+
+    {%- if collections.size > 0 -%}
+      <div class="collection-index-grid">
+        {%- for collection in collections -%}
+          <a class="collection-index-card" href="{{ collection.url }}">
+            {%- if collection.image != blank -%}
+              {{
+                collection.image
+                | image_url: width: 900
+                | image_tag:
+                  widths: '300, 450, 600, 900',
+                  sizes: '(min-width: 768px) 30vw, 100vw',
+                  loading: 'lazy',
+                  alt: collection.image.alt | default: collection.title
+              }}
+            {%- else -%}
+              <div class="collection-empty-media">{{ collection.title | escape }}</div>
+            {%- endif -%}
+            <h2>{{ collection.title | escape }}</h2>
+            {%- if section.settings.show_count -%}
+              <p>{{ 'collections.general.products_count' | t: count: collection.products_count }}</p>
+            {%- endif -%}
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="empty-state">
+        <h2>{{ 'collections.general.no_products' | t }}</h2>
+        <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'collections.general.continue_shopping' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "class": "section-main-list-collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Collections"
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Introduction"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Show product count",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

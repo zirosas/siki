@@ -1,0 +1,75 @@
+<section class="store-page">
+  <div class="container">
+    <header class="store-page-header">
+      <h1 class="store-page-title">{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="store-page-lede rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </header>
+
+    {%- paginate collection.products by 24 -%}
+      <div class="collection-toolbar">
+        <p class="collection-count">
+          {{ 'collections.general.products_count' | t: count: collection.products_count }}
+        </p>
+
+        {%- if collection.products.size > 0 -%}
+          <form class="collection-sort" method="get">
+            <label for="SortBy-{{ section.id }}">{{ 'collections.general.sort_by' | t }}</label>
+            <select
+              class="select"
+              name="sort_by"
+              id="SortBy-{{ section.id }}"
+              data-collection-sort>
+              {%- assign current_sort = collection.sort_by | default: collection.default_sort_by -%}
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value | escape }}"{% if option.value == current_sort %} selected{% endif %}>
+                  {{ option.name | escape }}
+                </option>
+              {%- endfor -%}
+            </select>
+            <noscript>
+              <button class="button button--secondary" type="submit">{{ 'collections.general.sort_by' | t }}</button>
+            </noscript>
+          </form>
+        {%- endif -%}
+      </div>
+
+      {%- if collection.products.size > 0 -%}
+        <div class="product-grid">
+          {%- for product in collection.products -%}
+            {% render 'product-card', product: product, show_price: section.settings.show_price %}
+          {%- endfor -%}
+        </div>
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <div class="empty-state">
+          <h2>{{ 'collections.general.no_products' | t }}</h2>
+          <p>{{ collection.description | strip_html | default: section.settings.empty_text | escape }}</p>
+          <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'collections.general.continue_shopping' | t }}</a>
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show prices",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty collection text",
+      "default": "Products for this collection will appear here once they are added."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,23 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "logo_height": 64,
+        "tagline": "Japanese craftsmanship for everyday life.",
+        "explore_title": "Explore",
+        "explore_menu": "main-menu",
+        "collection_url": "#collection",
+        "living_url": "#living",
+        "philosophy_url": "#about",
+        "contact_email": "hello@siki.nz",
+        "info_title": "Information",
+        "info_menu": "footer",
+        "copyright": "© 2026 Siki"
+      }
+    }
+  },
+  "order": ["footer"]
+}

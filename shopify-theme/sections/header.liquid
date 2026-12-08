@@ -1,0 +1,191 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign transparent = false
+  if template.name == 'index' and section.settings.transparent_on_home
+    assign transparent = true
+  endif
+  assign logo = section.settings.logo
+  assign logo_alt = logo.alt | default: shop.name
+-%}
+
+{%- if template.name == 'index' -%}
+  {% style %}
+    :root {
+      --header-height: {% if transparent %}113px{% else %}0px{% endif %};
+      --header-height-mobile: {% if transparent %}97px{% else %}0px{% endif %};
+    }
+  {% endstyle %}
+{%- endif -%}
+
+<header
+  class="site-header{% if transparent %} site-header--transparent{% endif %}"
+  style="--logo-height: {{ section.settings.logo_width }}px">
+  <div class="site-header-inner">
+    <a class="site-logo" href="{{ routes.root_url }}" aria-label="{{ 'general.home' | t }}">
+      {%- if logo != blank -%}
+        {{
+          logo
+          | image_url: width: 400
+          | image_tag:
+            widths: '120, 200, 300, 400',
+            sizes: '120px',
+            loading: 'eager',
+            alt: logo_alt
+        }}
+      {%- else -%}
+        <img
+          src="{{ 'logo-cream.png' | asset_url }}"
+          alt="{{ shop.name | escape }}"
+          width="580"
+          height="581"
+          loading="eager">
+      {%- endif -%}
+    </a>
+
+    <nav class="site-nav" aria-label="{{ 'general.primary_navigation' | t }}">
+      {% render 'nav-links', menu: menu, section: section %}
+    </nav>
+
+    <div class="site-header-actions">
+      {%- if section.settings.enable_search -%}
+        <a class="header-action search-action" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">
+          {% render 'icon', name: 'search' %}
+          <span class="action-label">{{ 'general.search' | t }}</span>
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.enable_cart -%}
+        <a
+          class="header-action cart-action"
+          href="{{ routes.cart_url }}"
+          aria-label="{{ 'general.cart' | t }}: {{ 'general.cart_count' | t: count: cart.item_count }}">
+          {% render 'icon', name: 'cart' %}
+          <span class="action-label">{{ 'general.cart' | t }}</span>
+          <span class="cart-count" aria-hidden="true">{{ cart.item_count }}</span>
+        </a>
+      {%- endif -%}
+
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-open
+        aria-controls="MenuDrawer-{{ section.id }}"
+        aria-expanded="false">
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+        <span>{{ 'general.menu' | t }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-backdrop" data-menu-backdrop hidden></div>
+
+<div
+  class="menu-drawer"
+  id="MenuDrawer-{{ section.id }}"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'general.menu' | t }}"
+  hidden>
+  <div class="menu-drawer-head">
+    <span class="menu-drawer-title">{{ 'general.menu' | t }}</span>
+    <button class="menu-close" type="button" data-menu-close aria-label="{{ 'general.close' | t }}">
+      {% render 'icon', name: 'close' %}
+    </button>
+  </div>
+
+  <nav aria-label="{{ 'general.primary_navigation' | t }}">
+    {% render 'nav-links', menu: menu, section: section %}
+  </nav>
+
+  <div class="menu-drawer-actions">
+    {%- if section.settings.enable_search -%}
+      <a href="{{ routes.search_url }}">{{ 'general.search' | t }}</a>
+    {%- endif -%}
+    {%- if section.settings.enable_cart -%}
+      <a href="{{ routes.cart_url }}">{{ 'general.cart' | t }} ({{ cart.item_count }})</a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "paragraph",
+      "content": "Leave the logo blank to use the bundled cream logo."
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo height",
+      "min": 40,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Fallback links"
+    },
+    {
+      "type": "paragraph",
+      "content": "Used only when the selected menu has no links."
+    },
+    {
+      "type": "url",
+      "id": "collection_url",
+      "label": "Collection link"
+    },
+    {
+      "type": "url",
+      "id": "living_url",
+      "label": "Everyday Living link"
+    },
+    {
+      "type": "url",
+      "id": "philosophy_url",
+      "label": "Philosophy link"
+    },
+    {
+      "type": "header",
+      "content": "Commerce"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_cart",
+      "label": "Show cart link",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_search",
+      "label": "Show search link",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_on_home",
+      "label": "Transparent over the homepage hero",
+      "default": true
+    }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}

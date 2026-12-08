@@ -12,3 +12,7 @@ Thumbs.db
 
 # Local assets (not for repo)
 stocks/
+
+# Agent local dirs
+.agents/
+.claude/

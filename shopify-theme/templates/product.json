@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_breadcrumb": true,
+        "show_vendor": true,
+        "show_quantity": true,
+        "show_description": true
+      }
+    }
+  },
+  "order": ["main"]
+}

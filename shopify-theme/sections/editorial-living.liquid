@@ -1,0 +1,215 @@
+{%- liquid
+  assign anchor = section.settings.anchor_id | default: 'living'
+-%}
+
+<section id="{{ anchor }}" class="section-living">
+  <div class="container">
+    <div class="living-head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="living-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <div class="living-title-row">
+        <h2 class="living-title">
+          {{ section.settings.title | escape }}
+          {%- if section.settings.title_emphasis != blank -%}
+            <br><em>{{ section.settings.title_emphasis | escape }}</em>
+          {%- endif -%}
+        </h2>
+        {%- if section.settings.vertical_text != blank -%}
+          <p class="living-vertical vertical-japanese" aria-hidden="true">{{ section.settings.vertical_text | escape }}</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.lede != blank -%}
+        <p class="living-lede">{{ section.settings.lede | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="living-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'image' -%}
+          <figure class="living-figure" data-reveal>
+            {%- if block.settings.image != blank or block.settings.fallback_asset != blank -%}
+              {% render 'media-image',
+                image: block.settings.image,
+                fallback: block.settings.fallback_asset,
+                alt: block.settings.image_alt,
+                widths: '480, 720, 960, 1200',
+                sizes: '(min-width: 768px) 30vw, 100vw',
+                class_name: 'living-image'
+              %}
+            {%- else -%}
+              <div class="living-empty-media">{{ 'products.product.view_product' | t }}</div>
+            {%- endif -%}
+          </figure>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="living-rituals">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'ritual' -%}
+          <div class="ritual">
+            {%- if block.settings.glyph != blank -%}
+              <span class="ritual-glyph japanese" aria-hidden="true">{{ block.settings.glyph | escape }}</span>
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <h3 class="ritual-title">{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="ritual-text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Everyday Living",
+  "class": "section-editorial-living",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The art of everyday living"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Small rituals."
+    },
+    {
+      "type": "text",
+      "id": "title_emphasis",
+      "label": "Italic second line",
+      "default": "Lasting beauty."
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Introduction",
+      "default": "Simple Japanese traditions, woven into modern everyday life."
+    },
+    {
+      "type": "text",
+      "id": "vertical_text",
+      "label": "Vertical calligraphy",
+      "info": "Optional. Hidden on mobile."
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "default": "living",
+      "info": "Used by navigation links."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "fallback_asset",
+          "label": "Bundled fallback image",
+          "info": "Used only when no Shopify image is selected."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text"
+        }
+      ]
+    },
+    {
+      "type": "ritual",
+      "name": "Ritual",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "glyph",
+          "label": "Japanese glyph",
+          "default": "飾る"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Display"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Bring a little art into your space."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Everyday Living",
+      "blocks": [
+        {
+          "type": "image",
+          "settings": {
+            "fallback_asset": "living-tenugui-navy.jpg",
+            "image_alt": "A navy tenugui with a white geometric pattern hanging on a wooden wall"
+          }
+        },
+        {
+          "type": "image",
+          "settings": {
+            "fallback_asset": "living-furoshiki-gift.jpg",
+            "image_alt": "A furoshiki cloth wrapped and tied around a gift"
+          }
+        },
+        {
+          "type": "image",
+          "settings": {
+            "fallback_asset": "living-carry.jpg",
+            "image_alt": "Hands holding a furoshiki-wrapped bundle with eucalyptus"
+          }
+        },
+        {
+          "type": "ritual",
+          "settings": {
+            "glyph": "飾る",
+            "title": "Display",
+            "text": "Bring a little art into your space."
+          }
+        },
+        {
+          "type": "ritual",
+          "settings": {
+            "glyph": "包む",
+            "title": "Wrap",
+            "text": "Make the wrapping part of the gift."
+          }
+        },
+        {
+          "type": "ritual",
+          "settings": {
+            "glyph": "持ち歩く",
+            "title": "Carry",
+            "text": "Take a little beauty wherever you go."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

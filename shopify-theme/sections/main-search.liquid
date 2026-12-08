@@ -1,0 +1,72 @@
+<section class="store-page">
+  <div class="container">
+    <header class="store-page-header">
+      <h1 class="store-page-title">
+        {%- if search.performed and search.terms != blank -%}
+          {{ 'search.general.results_for' | t: terms: search.terms }}
+        {%- else -%}
+          {{ 'search.general.title' | t }}
+        {%- endif -%}
+      </h1>
+    </header>
+
+    <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="SearchInput-{{ section.id }}">{{ 'search.general.title' | t }}</label>
+      <input
+        class="input"
+        type="search"
+        id="SearchInput-{{ section.id }}"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'search.general.placeholder' | t }}"
+        autocomplete="off">
+      <button class="button" type="submit">{{ 'search.general.submit' | t }}</button>
+    </form>
+
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        {%- paginate search.results by 24 -%}
+          <div class="product-grid">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                {% render 'product-card', product: item, show_price: section.settings.show_price %}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+
+          <div class="search-results">
+            {%- for item in search.results -%}
+              {%- unless item.object_type == 'product' -%}
+                <div class="search-result">
+                  <a href="{{ item.url }}">{{ item.title | default: item.name | escape }}</a>
+                  <span>{{ item.object_type | capitalize }}</span>
+                </div>
+              {%- endunless -%}
+            {%- endfor -%}
+          </div>
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+      {%- else -%}
+        <div class="empty-state">
+          <h2>{{ 'search.general.no_results' | t: terms: search.terms }}</h2>
+          <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'collections.general.continue_shopping' | t }}</a>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search",
+  "class": "section-main-search",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show prices",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

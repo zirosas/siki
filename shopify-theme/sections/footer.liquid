@@ -1,0 +1,205 @@
+{%- liquid
+  assign explore_menu = section.settings.explore_menu
+  assign info_menu = section.settings.info_menu
+  assign logo = section.settings.logo
+  assign logo_alt = logo.alt | default: shop.name
+-%}
+
+<footer class="site-footer" style="--footer-logo-height: {{ section.settings.logo_height }}px">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brandblock">
+        <a href="{{ routes.root_url }}" class="footer-logo" aria-label="{{ 'general.home' | t }}">
+          {%- if logo != blank -%}
+            {{
+              logo
+              | image_url: width: 400
+              | image_tag:
+                widths: '120, 200, 300, 400',
+                sizes: '160px',
+                loading: 'lazy',
+                alt: logo_alt
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'logo-cream.png' | asset_url }}"
+              alt="{{ shop.name | escape }}"
+              width="580"
+              height="581"
+              loading="lazy">
+          {%- endif -%}
+        </a>
+        {%- if section.settings.tagline != blank -%}
+          <p class="footer-tagline">{{ section.settings.tagline | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <nav class="footer-col" aria-label="{{ section.settings.explore_title | escape }}">
+        <h3 class="footer-col-title">{{ section.settings.explore_title | escape }}</h3>
+        <ul>
+          {%- if explore_menu.links.size > 0 -%}
+            {%- for link in explore_menu.links -%}
+              <li><a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="{{ section.settings.collection_url }}">{{ 'general.nav_collection' | t }}</a></li>
+            <li><a href="{{ section.settings.living_url }}">{{ 'general.nav_living' | t }}</a></li>
+            <li><a href="{{ section.settings.philosophy_url }}">{{ 'general.nav_philosophy' | t }}</a></li>
+            {%- if section.settings.contact_email != blank -%}
+              <li><a href="mailto:{{ section.settings.contact_email | escape }}">{{ 'general.contact' | t }}</a></li>
+            {%- endif -%}
+          {%- endif -%}
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="{{ section.settings.info_title | escape }}">
+        <h3 class="footer-col-title">{{ section.settings.info_title | escape }}</h3>
+        <ul>
+          {%- if info_menu.links.size > 0 -%}
+            {%- for link in info_menu.links -%}
+              <li><a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- if section.settings.shipping_page != blank -%}
+              <li><a href="{{ section.settings.shipping_page.url }}">{{ section.settings.shipping_page.title | escape }}</a></li>
+            {%- endif -%}
+            {%- if shop.shipping_policy.url != blank -%}
+              <li><a href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title | escape }}</a></li>
+            {%- endif -%}
+            {%- if section.settings.faq_page != blank -%}
+              <li><a href="{{ section.settings.faq_page.url }}">{{ section.settings.faq_page.title | escape }}</a></li>
+            {%- endif -%}
+            {%- if shop.privacy_policy.url != blank -%}
+              <li><a href="{{ shop.privacy_policy.url }}">{{ shop.privacy_policy.title | escape }}</a></li>
+            {%- endif -%}
+            {%- if shop.terms_of_service.url != blank -%}
+              <li><a href="{{ shop.terms_of_service.url }}">{{ shop.terms_of_service.title | escape }}</a></li>
+            {%- endif -%}
+          {%- endif -%}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>{{ section.settings.copyright | escape }}</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "paragraph",
+      "content": "Leave the logo blank to use the bundled cream logo."
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Logo height",
+      "min": 40,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Japanese craftsmanship for everyday life."
+    },
+    {
+      "type": "header",
+      "content": "Explore column"
+    },
+    {
+      "type": "text",
+      "id": "explore_title",
+      "label": "Title",
+      "default": "Explore"
+    },
+    {
+      "type": "link_list",
+      "id": "explore_menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "paragraph",
+      "content": "When the menu is empty, the homepage anchors and contact link are shown."
+    },
+    {
+      "type": "url",
+      "id": "collection_url",
+      "label": "Collection link"
+    },
+    {
+      "type": "url",
+      "id": "living_url",
+      "label": "Everyday Living link"
+    },
+    {
+      "type": "url",
+      "id": "philosophy_url",
+      "label": "Philosophy link"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact email",
+      "default": "hello@siki.nz"
+    },
+    {
+      "type": "header",
+      "content": "Information column"
+    },
+    {
+      "type": "text",
+      "id": "info_title",
+      "label": "Title",
+      "default": "Information"
+    },
+    {
+      "type": "link_list",
+      "id": "info_menu",
+      "label": "Menu",
+      "default": "footer"
+    },
+    {
+      "type": "paragraph",
+      "content": "When the menu is empty, the pages set below and the store policies are shown if available."
+    },
+    {
+      "type": "page",
+      "id": "shipping_page",
+      "label": "Shipping & Delivery page"
+    },
+    {
+      "type": "page",
+      "id": "faq_page",
+      "label": "FAQ page"
+    },
+    {
+      "type": "header",
+      "content": "Copyright"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Copyright text",
+      "default": "© 2026 Siki"
+    }
+  ],
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

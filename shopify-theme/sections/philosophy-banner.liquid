@@ -1,0 +1,89 @@
+{%- liquid
+  assign anchor = section.settings.anchor_id | default: 'about'
+-%}
+
+<section
+  id="{{ anchor }}"
+  class="section-philosophy"
+  style="--philo-bg: {{ section.settings.background_color }}; --philo-text: {{ section.settings.text_color }}">
+  {%- if section.settings.show_mark and section.settings.vertical_mark != blank -%}
+    <span class="philosophy-mark vertical-japanese" aria-hidden="true">{{ section.settings.vertical_mark | escape }}</span>
+  {%- endif -%}
+
+  <div class="relative mx-auto max-w-2xl px-6 text-center">
+    {%- if section.settings.label != blank -%}
+      <p class="philosophy-label">{{ section.settings.label | escape }}</p>
+    {%- endif -%}
+    <h2 class="font-bold">{{ section.settings.heading | escape | newline_to_br }}</h2>
+    {%- if section.settings.body != blank -%}
+      <div class="philosophy-body">{{ section.settings.body }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Philosophy banner",
+  "class": "section-philosophy-banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Our Philosophy"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Seasons change.\nBeauty remains."
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>Rooted in Japanese aesthetics. Chosen for the way we live, season after season.</p>"
+    },
+    {
+      "type": "text",
+      "id": "vertical_mark",
+      "label": "Vertical calligraphy",
+      "default": "四季"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mark",
+      "label": "Show vertical calligraphy",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "default": "about",
+      "info": "Used by navigation links."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#203647"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#f3efe3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Philosophy banner"
+    }
+  ]
+}
+{% endschema %}

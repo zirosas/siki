@@ -1,0 +1,28 @@
+{%- liquid
+  assign media_alt = alt | default: image.alt
+  assign widths_string = widths | default: '480, 720, 960, 1200'
+  assign sizes_string = sizes | default: '100vw'
+  assign loading_mode = loading | default: 'lazy'
+  assign image_class = class_name | default: ''
+  assign max_width = max_width | default: 1600
+-%}
+{%- if image != blank -%}
+  {{
+    image
+    | image_url: width: max_width
+    | image_tag:
+      widths: widths_string,
+      sizes: sizes_string,
+      loading: loading_mode,
+      class: image_class,
+      alt: media_alt
+  }}
+{%- elsif fallback != blank -%}
+  <img
+    src="{{ fallback | asset_url }}"
+    alt="{{ media_alt | escape }}"
+    class="{{ image_class }}"
+    width="1200"
+    height="1500"
+    loading="{{ loading_mode }}">
+{%- endif -%}

@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_price": true,
+        "empty_text": "Products for this collection will appear here once they are added."
+      }
+    }
+  },
+  "order": ["main"]
+}

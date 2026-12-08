@@ -1,0 +1,197 @@
+{%- liquid
+  assign anchor = section.settings.anchor_id | default: 'collection'
+-%}
+
+<section id="{{ anchor }}" class="section-collection">
+  <div class="container">
+    {%- if section.settings.show_heading -%}
+      <div class="flex items-baseline justify-between gap-6">
+        <h2 class="section-heading">{{ section.settings.heading | escape }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="collection-grid">
+      <div class="collection-col collection-col--wide">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'product_card' and block.settings.column == 'wide' -%}
+            {% render 'gallery-card', block: block %}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="collection-col collection-col--narrow">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'product_card' and block.settings.column == 'narrow' -%}
+            {% render 'gallery-card', block: block %}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection gallery",
+  "class": "section-collection-gallery",
+  "max_blocks": 10,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show heading",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Collection"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "default": "collection",
+      "info": "Used by navigation links."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Product card",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "paragraph",
+          "content": "Selecting a product uses its title, type, URL, image and price. Until a product exists, use the image and text fields below."
+        },
+        {
+          "type": "select",
+          "id": "column",
+          "label": "Column",
+          "options": [
+            { "value": "wide", "label": "Wide (4:5 image)" },
+            { "value": "narrow", "label": "Narrow (3:4 image)" }
+          ],
+          "default": "wide"
+        },
+        {
+          "type": "text",
+          "id": "index",
+          "label": "Index number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "type_label",
+          "label": "Product type label",
+          "default": "Furoshiki"
+        },
+        {
+          "type": "text",
+          "id": "title_override",
+          "label": "Title"
+        },
+        {
+          "type": "url",
+          "id": "link_override",
+          "label": "Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_price",
+          "label": "Show price when a product is selected",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "fallback_asset",
+          "label": "Bundled fallback image",
+          "info": "Used only when no Shopify image or product image is available."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection gallery",
+      "blocks": [
+        {
+          "type": "product_card",
+          "settings": {
+            "column": "wide",
+            "index": "01",
+            "type_label": "Furoshiki",
+            "title_override": "Great Wave",
+            "fallback_asset": "collection-great-wave.jpg",
+            "image_alt": "Furoshiki printed with Hokusai's Great Wave, laid out flat"
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "column": "wide",
+            "index": "03",
+            "type_label": "Tenugui",
+            "title_override": "Playful Cats",
+            "fallback_asset": "collection-playful-cats.jpg",
+            "image_alt": "Tenugui with a playful cat pattern draped over a wooden rail"
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "column": "wide",
+            "index": "05",
+            "type_label": "Tenugui",
+            "title_override": "Modern Shapes",
+            "fallback_asset": "collection-modern-shapes.jpg",
+            "image_alt": "Tenugui with a minimal geometric pattern on a shelf in a modern interior"
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "column": "narrow",
+            "index": "02",
+            "type_label": "Furoshiki",
+            "title_override": "Midnight Cats",
+            "fallback_asset": "collection-midnight-cats.jpg",
+            "image_alt": "Hands tying a dark furoshiki with a cat pattern around a box"
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "column": "narrow",
+            "index": "04",
+            "type_label": "Tenugui",
+            "title_override": "Fuji & Waves",
+            "fallback_asset": "collection-fuji-waves.jpg",
+            "image_alt": "Tenugui with a Mount Fuji and wave print hung as wall art"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

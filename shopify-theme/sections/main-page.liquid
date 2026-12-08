@@ -1,0 +1,18 @@
+<section class="store-page">
+  <div class="container">
+    <header class="store-page-header">
+      <h1 class="store-page-title">{{ page.title | escape }}</h1>
+    </header>
+    <div class="page-content rte">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "class": "section-main-page",
+  "settings": []
+}
+{% endschema %}

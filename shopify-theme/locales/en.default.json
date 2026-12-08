@@ -1,0 +1,98 @@
+{
+  "general": {
+    "search": "Search",
+    "cart": "Cart",
+    "menu": "Menu",
+    "close": "Close",
+    "contact": "Contact",
+    "home": "Siki — Japanese Everyday Design",
+    "primary_navigation": "Primary",
+    "nav_collection": "The Collection",
+    "nav_living": "Everyday Living",
+    "nav_philosophy": "Our Philosophy",
+    "pagination": "Pagination",
+    "previous_page": "Previous page",
+    "next_page": "Next page",
+    "cart_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "vendor": "Vendor",
+      "description": "Description",
+      "in_stock": "In stock",
+      "from": "From",
+      "view_product": "View product"
+    }
+  },
+  "collections": {
+    "general": {
+      "title": "Collections",
+      "no_products": "No products found.",
+      "products_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      },
+      "sort_by": "Sort by",
+      "continue_shopping": "Continue shopping",
+      "view_collection": "View collection"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your cart",
+      "empty": "Your cart is empty.",
+      "continue_shopping": "Continue shopping",
+      "subtotal": "Subtotal",
+      "update": "Update cart",
+      "remove": "Remove",
+      "checkout": "Checkout",
+      "note": "Order note",
+      "quantity": "Quantity"
+    }
+  },
+  "search": {
+    "general": {
+      "title": "Search",
+      "placeholder": "Search products",
+      "submit": "Search",
+      "results_for": "Results for “{{ terms }}”",
+      "no_results": "No results for “{{ terms }}”.",
+      "product": "Product",
+      "page": "Page",
+      "article": "Article"
+    }
+  },
+  "pages": {
+    "general": {
+      "title": "Page"
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "message": "Message",
+      "send": "Send message",
+      "success": "Thank you. Your message has been sent."
+    }
+  },
+  "404": {
+    "general": {
+      "title": "Page not found",
+      "subtext": "The page you were looking for does not exist or has moved.",
+      "back_home": "Back to home",
+      "shop": "Browse the collection"
+    }
+  }
+}

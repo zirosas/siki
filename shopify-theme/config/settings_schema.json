@@ -1,0 +1,162 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Siki",
+    "theme_version": "1.0.0",
+    "theme_author": "Siki",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://shopify.dev/docs/storefronts/themes"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Ink (text and footer)",
+        "default": "#201f1b"
+      },
+      {
+        "type": "color",
+        "id": "color_kinari",
+        "label": "Kinari (page background)",
+        "default": "#f3efe3"
+      },
+      {
+        "type": "color",
+        "id": "color_asa",
+        "label": "Asa (secondary surface)",
+        "default": "#e8e0d0"
+      },
+      {
+        "type": "color",
+        "id": "color_ai",
+        "label": "Ai (philosophy surface)",
+        "default": "#203647"
+      },
+      {
+        "type": "color",
+        "id": "color_shu",
+        "label": "Shu (vermilion accent)",
+        "default": "#a8392d"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Hairline border",
+        "default": "#d9d1bd"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "select",
+        "id": "heading_font",
+        "label": "Heading font",
+        "options": [
+          { "value": "cormorant", "label": "Cormorant Garamond" },
+          { "value": "shippori", "label": "Shippori Mincho" }
+        ],
+        "default": "cormorant"
+      },
+      {
+        "type": "select",
+        "id": "body_font",
+        "label": "Body font",
+        "options": [
+          { "value": "jost", "label": "Jost" },
+          { "value": "system", "label": "System sans-serif" }
+        ],
+        "default": "jost"
+      },
+      {
+        "type": "select",
+        "id": "japanese_font",
+        "label": "Japanese Mincho font",
+        "options": [
+          { "value": "shippori", "label": "Shippori Mincho" },
+          { "value": "yuji", "label": "Yuji Syuku" }
+        ],
+        "default": "shippori"
+      },
+      {
+        "type": "select",
+        "id": "calligraphy_font",
+        "label": "Vertical calligraphy font",
+        "options": [
+          { "value": "yuji", "label": "Yuji Syuku" },
+          { "value": "shippori", "label": "Shippori Mincho" }
+        ],
+        "default": "yuji"
+      },
+      {
+        "type": "range",
+        "id": "base_font_size",
+        "label": "Base font size",
+        "min": 14,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "paragraph",
+        "content": "Heading and Japanese files are bundled with the theme. Japanese subsetting covers the original copy plus kana; other kanji fall back to the visitor's Mincho font."
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Content width",
+        "min": 1000,
+        "max": 1400,
+        "step": 20,
+        "unit": "px",
+        "default": 1200
+      },
+      {
+        "type": "range",
+        "id": "section_spacing",
+        "label": "Maximum section spacing",
+        "info": "The source uses a fluid clamp between 100px and this value.",
+        "min": 100,
+        "max": 160,
+        "step": 4,
+        "unit": "px",
+        "default": 140
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_fixed_background",
+        "label": "Fix the paper texture while scrolling",
+        "info": "Turn off if the fixed background feels heavy on mobile.",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Background and favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "page_background",
+        "label": "Paper texture"
+      },
+      {
+        "type": "paragraph",
+        "content": "Leave blank to use the bundled paper texture."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{%- case name -%}
+  {%- when 'search' -%}
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="M16.5 16.5 21 21"></path>
+    </svg>
+  {%- when 'cart' -%}
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+      <path d="M4 7h16l-1.4 12.2a1.5 1.5 0 0 1-1.5 1.3H6.9a1.5 1.5 0 0 1-1.5-1.3L4 7Z"></path>
+      <path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7"></path>
+    </svg>
+  {%- when 'close' -%}
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+      <path d="m6 6 12 12M18 6 6 18"></path>
+    </svg>
+  {%- else -%}
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+      <path d="M4 7h16M4 12h16M4 17h16"></path>
+    </svg>
+{%- endcase -%}

@@ -1,0 +1,175 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "日本の美、日々の暮らしへ。",
+        "title": "Beauty woven\ninto the\neveryday.",
+        "lede": "A collection of distinctive objects from Japan, where tradition meets the art of everyday living.",
+        "cta_label": "Explore the collection",
+        "cta_link": "#collection",
+        "vertical_text": "美を紡ぎ、日々を彩る",
+        "anchor_id": "top",
+        "aria_label": "Introduction",
+        "fallback_asset": "hero-noren.jpg",
+        "overlay_strength": 100
+      }
+    },
+    "collection": {
+      "type": "collection-gallery",
+      "settings": {
+        "show_heading": true,
+        "heading": "The Collection",
+        "anchor_id": "collection"
+      },
+      "blocks": {
+        "great-wave": {
+          "type": "product_card",
+          "settings": {
+            "column": "wide",
+            "index": "01",
+            "type_label": "Furoshiki",
+            "title_override": "Great Wave",
+            "show_price": false,
+            "fallback_asset": "collection-great-wave.jpg",
+            "image_alt": "Furoshiki printed with Hokusai's Great Wave, laid out flat"
+          }
+        },
+        "playful-cats": {
+          "type": "product_card",
+          "settings": {
+            "column": "wide",
+            "index": "03",
+            "type_label": "Tenugui",
+            "title_override": "Playful Cats",
+            "show_price": false,
+            "fallback_asset": "collection-playful-cats.jpg",
+            "image_alt": "Tenugui with a playful cat pattern draped over a wooden rail"
+          }
+        },
+        "modern-shapes": {
+          "type": "product_card",
+          "settings": {
+            "column": "wide",
+            "index": "05",
+            "type_label": "Tenugui",
+            "title_override": "Modern Shapes",
+            "show_price": false,
+            "fallback_asset": "collection-modern-shapes.jpg",
+            "image_alt": "Tenugui with a minimal geometric pattern on a shelf in a modern interior"
+          }
+        },
+        "midnight-cats": {
+          "type": "product_card",
+          "settings": {
+            "column": "narrow",
+            "index": "02",
+            "type_label": "Furoshiki",
+            "title_override": "Midnight Cats",
+            "show_price": false,
+            "fallback_asset": "collection-midnight-cats.jpg",
+            "image_alt": "Hands tying a dark furoshiki with a cat pattern around a box"
+          }
+        },
+        "fuji-waves": {
+          "type": "product_card",
+          "settings": {
+            "column": "narrow",
+            "index": "04",
+            "type_label": "Tenugui",
+            "title_override": "Fuji & Waves",
+            "show_price": false,
+            "fallback_asset": "collection-fuji-waves.jpg",
+            "image_alt": "Tenugui with a Mount Fuji and wave print hung as wall art"
+          }
+        }
+      },
+      "block_order": [
+        "great-wave",
+        "playful-cats",
+        "modern-shapes",
+        "midnight-cats",
+        "fuji-waves"
+      ]
+    },
+    "living": {
+      "type": "editorial-living",
+      "settings": {
+        "eyebrow": "The art of everyday living",
+        "title": "Small rituals.",
+        "title_emphasis": "Lasting beauty.",
+        "lede": "Simple Japanese traditions, woven into modern everyday life.",
+        "anchor_id": "living"
+      },
+      "blocks": {
+        "tenugui-navy": {
+          "type": "image",
+          "settings": {
+            "fallback_asset": "living-tenugui-navy.jpg",
+            "image_alt": "A navy tenugui with a white geometric pattern hanging on a wooden wall"
+          }
+        },
+        "furoshiki-gift": {
+          "type": "image",
+          "settings": {
+            "fallback_asset": "living-furoshiki-gift.jpg",
+            "image_alt": "A furoshiki cloth wrapped and tied around a gift"
+          }
+        },
+        "carry": {
+          "type": "image",
+          "settings": {
+            "fallback_asset": "living-carry.jpg",
+            "image_alt": "Hands holding a furoshiki-wrapped bundle with eucalyptus"
+          }
+        },
+        "display": {
+          "type": "ritual",
+          "settings": {
+            "glyph": "飾る",
+            "title": "Display",
+            "text": "Bring a little art into your space."
+          }
+        },
+        "wrap": {
+          "type": "ritual",
+          "settings": {
+            "glyph": "包む",
+            "title": "Wrap",
+            "text": "Make the wrapping part of the gift."
+          }
+        },
+        "carry-ritual": {
+          "type": "ritual",
+          "settings": {
+            "glyph": "持ち歩く",
+            "title": "Carry",
+            "text": "Take a little beauty wherever you go."
+          }
+        }
+      },
+      "block_order": [
+        "tenugui-navy",
+        "furoshiki-gift",
+        "carry",
+        "display",
+        "wrap",
+        "carry-ritual"
+      ]
+    },
+    "philosophy": {
+      "type": "philosophy-banner",
+      "settings": {
+        "label": "Our Philosophy",
+        "heading": "Seasons change.\nBeauty remains.",
+        "body": "<p>Rooted in Japanese aesthetics. Chosen for the way we live, season after season.</p>",
+        "vertical_mark": "四季",
+        "show_mark": true,
+        "anchor_id": "about",
+        "background_color": "#203647",
+        "text_color": "#f3efe3"
+      }
+    }
+  },
+  "order": ["hero", "collection", "living", "philosophy"]
+}
